@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privates Tennisturnier. Spielplan</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a2f;
+      --muted:#9fb0c8;
+      --text:#e8eef7;
+      --line:#22314f;
+      --accent:#7dd3fc;
+      --accent2:#a7f3d0;
+      --warn:#fbbf24;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background: radial-gradient(1200px 800px at 10% 0%, #12224a 0%, var(--bg) 60%);
+      color:var(--text);
+      line-height:1.35;
+      padding:24px;
+    }
+    .wrap{max-width:980px;margin:0 auto}
+    .header{
+      display:flex; gap:16px; align-items:flex-start; justify-content:space-between;
+      margin-bottom:18px;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(20px, 2.6vw, 28px);
+      letter-spacing:.2px;
+    }
+    .meta{
+      color:var(--muted);
+      margin-top:6px;
+      font-size:14px;
+    }
+    .pillrow{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:12px;
+      border:1px solid var(--line);
+    }
+    thead th{
+      text-align:left;
+      font-size:13px;
+      letter-spacing:.3px;
+      text-transform:uppercase;
+      color:var(--muted);
+      background: rgba(255,255,255,.04);
+      padding:12px 12px;
+      border-bottom:1px solid var(--line);
+    }
+    tbody td{
+      padding:12px 12px;
+      border-bottom:1px solid rgba(34,49,79,.65);
+      vertical-align:top;
+      font-size:15px;
+    }
+    tbody tr:last-child td{border-bottom:none}
+    .round{
+      font-weight:700;
+      color:var(--accent);
+      white-space:nowrap;
+    }
+    .court{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .match{
+      padding:10px 10px;
+      border:1px solid rgba(34,49,79,.85);
+      border-radius:10px;
+      background: rgba(15,26,47,.55);
+    }
+    .label{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:12px;
+      color:var(--muted);
+      margin-bottom:6px;
+    }
+    .dot{
+      width:9px;height:9px;border-radius:99px;display:inline-block;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(125,211,252,.15);
+    }
+    .dot2{background: var(--accent2); box-shadow: 0 0 0 3px rgba(167,243,208,.12)}
+    .dot3{background: var(--warn); box-shadow: 0 0 0 3px rgba(251,191,36,.14)}
+    .teams{font-weight:650}
+    .pause{
+      font-weight:650;
+      color:#ffd38a;
+    }
+    .footer{
+      margin-top:14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .note{
+      border:1px dashed rgba(159,176,200,.35);
+      border-radius:12px;
+      padding:10px 12px;
+      background: rgba(255,255,255,.03);
+    }
+    @media (max-width:720px){
+      thead{display:none}
+      table, tbody, tr, td{display:block;width:100%}
+      tbody td{border-bottom:none}
+      tbody tr{
+        border-bottom:1px solid rgba(34,49,79,.75);
+        padding:12px 0;
+      }
+      tbody tr:last-child{border-bottom:none}
+      .rowhead{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:10px;
+      }
+      .round{font-size:16px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>Privates Tennisturnier. Spielplan</h1>
+        <div class="meta">2 Plätze. 2 Stunden. 6 Runden à 20 Minuten. 17 Minuten Spielzeit plus 3 Minuten Wechsel.</div>
+        <div class="pillrow">
+          <div class="pill">Platz 1: Doppel</div>
+          <div class="pill">Platz 2: Einzel</div>
+          <div class="pill">Pro Runde 1 Person Pause</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <table aria-label="Turnierplan">
+        <thead>
+          <tr>
+            <th>Runde</th>
+            <th>Platz 1. Doppel</th>
+            <th>Platz 2. Einzel</th>
+            <th>Pause</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="round">Runde 1</td>
+            <td>
+              <div class="court">
+                <div class="match">
+                  <div class="label"><span class="dot"></span>Platz 1</div>
+                  <div class="teams">Sandra + Laura vs Wolfgang + Jennifer</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="court">
+                <div class="match">
+                  <div class="label"><span class="dot2"></span>Platz 2</div>
+                  <div class="teams">Bernd vs Janik</div>
+                </div>
+              </div>
+            </td>
+            <td class="pause">Harry</td>
+          </tr>
+
+          <tr>
+            <td class="round">Runde 2</td>
+            <td>
+              <div class="court">
+                <div class="match">
+                  <div class="label"><span class="dot"></span>Platz 1</div>
+                  <div class="teams">Harry + Wolfgang vs Sandra + Jennifer</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="court">
+                <div class="match">
+                  <div class="label"><span class="dot2"></span>Platz 2</div>
+                  <div class="teams">Laura vs Janik</div>
+                </div>
+              </div>
+            </td>
+            <td class="pause">Bernd</td>
+          </tr>
+
+          <tr>
+            <td class="round">Runde 3</td>
+            <td>
+              <div class="court">
+                <div class="match">
+                  <div class="label"><span class="dot"></span>Platz 1</div>
+                  <div class="teams">Bernd + Jennifer vs Harry + Laura</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="court">
+                <div class="match">
+                  <div class="label"><span class="dot2"></span>Platz 2</div>
+                  <div class="teams">Sandra vs Wolfgang</div>
+                </div>
+              </div>
+            </td>
+            <td class="pause">Janik</td>
+          </tr>
+
+          <tr>
+            <td class="round">Runde 4</td>
+            <td>
+              <div class="court">
+                <div class="match">
+                  <div class="label"><span class="dot"></span>Platz 1</div>
+                  <div class="teams">Sandra + Bernd vs Wolfgang + Laura</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="court">
+                <div class="match">
+                  <div class="label"><span class="dot2"></span>Platz 2</div>
+                  <div class="teams">Harry vs Janik</div>
+                </div>
+              </div>
+            </td>
+            <td class="pause">Jennifer</td>
+          </tr>
+
+          <tr>
+            <td class="round">Runde 5</td>
+            <td>
+              <div class="court">
+                <div class="match">
+                  <div class="label"><span class="dot"></span>Platz 1</div>
+                  <div class="teams">Jennifer + Janik vs Sandra + Harry</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="court">
+                <div class="match">
+                  <div class="label"><span class="dot2"></span>Platz 2</div>
+                  <div class="teams">Wolfgang vs Bernd</div>
+                </div>
+              </div>
+            </td>
+            <td class="pause">Laura</td>
+          </tr>
+
+          <tr>
+            <td class="round">Runde 6</td>
+            <td>
+              <div class="court">
+                <div class="match">
+                  <div class="label"><span class="dot"></span>Platz 1</div>
+                  <div class="teams">Laura + Janik vs Harry + Bernd</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="court">
+                <div class="match">
+                  <div class="label"><span class="dot2"></span>Platz 2</div>
+                  <div class="teams">Sandra vs Jennifer</div>
+                </div>
+              </div>
+            </td>
+            <td class="pause">Wolfgang</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="footer">
+        <div class="note">
+          Zählmodus: 1 Satz bis 4 Spiele. Bei 4:4 spielst du ein Tiebreak bis 7.
+        </div>
+        <div class="note">
+          Wechsel: nach 17 Minuten Spiel sofort abbrechen, 3 Minuten Umbau, nächste Runde starten.
+        </div>
+        <div class="note">
+          Tipp: Schreib die Ergebnisse pro Runde direkt neben die Matches, dann bleibt es sauber.
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
